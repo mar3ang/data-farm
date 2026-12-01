@@ -66,7 +66,7 @@ S={day:1,score:0,asked:Array.from({length:TIPS.length},()=>[]),visits:3,fenced:"
     notes:Array.from({length:TIPS.length}, () => ""),
     plots:SOILS.map(()=>Array.from({length:4},()=>({seed:null,g:0,wet:0,fert:0,dead:""})))};
 log("Pick a seed, then tap a plot. Use various sources to receive guidance on how to grow each type of seed. Your goal: harvest 8 crops before the storm.");
-$("chats").innerHTML='<div class="chat"><b>Garden Assistant</b><br>Hi! Ask me anything about your farm.</div>';
+$("chats").innerHTML='<div class="chat"><b>Garden Assistant</b><br>Hi! Ask me anything about your farm. <b>Reminder: AI can be wrong, so use wisely.</b></div>';
 $("libText").hidden=true;$("fenceText").hidden=true;$("readLib").disabled=false;$("talkFence").disabled=false;showVisits();draw()}
 
 function showVisits(){$("visits").textContent="Visits left this game: "+S.visits}
