@@ -27,8 +27,8 @@
 <button class="btn go" id="notepad">Notepad</button>
 <div class="note" id="gardenNote">From the garden book: plant carrot seeds in rock-free soil. Water daily while they sprout.</div>
 <div class="phone"><div class="clock" id="clock">8:00</div>
-<div id="chats" aria-live="polite"><div class="chat"><b>Garden Assistant</b><br>Hi! Ask me anything about your farm.</div></div>
-<button class="btn ask" id="ask">Ask Garden Assistant</button></div>
+<div id="chats" aria-live="polite"><div class="chat"><b>AI Garden Assistant</b><br>Hi! Ask me anything about your farm.</div></div>
+<button class="btn ask" id="ask">Ask AI Garden Assistant</button></div>
 </div></div>
 <div>
 <div class="field" id="field" role="group" aria-label="Your farm"></div>
@@ -137,7 +137,14 @@
     <div id="notepadPopupB"></div>
     <input type="text" size="50" placeholder="Enter notes here" id="notepadInput">
     <div id="notepadGuidanceReceived"></div>
+</dialog>
 
+<!-- CONFIRM RESET -->
+ <dialog id="resetPopup">
+    <header><span class="close-button topright" id="resetClose">&times;</span></header>
+    <h2 id="resetPopupT">Restart game</h2>
+    <div id="resetPopupB">Are you sure you want to start over?</div>
+    <div class="bar"><button class="btn go" id="resetConfirm">Start over</button><button class="btn" id="resetCancel">Cancel</button></div>
 </dialog>
 
 <dialog id="end"><h2 id="endT"></h2><div id="endB"></div><p><button class="btn go" id="again">Play again</button></p></dialog>

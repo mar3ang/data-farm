@@ -66,7 +66,7 @@ S={day:1,score:0,asked:Array.from({length:TIPS.length},()=>[]),visits:3,fenced:"
     notes:Array.from({length:TIPS.length}, () => ""),
     plots:SOILS.map(()=>Array.from({length:4},()=>({seed:null,g:0,wet:0,fert:0,dead:""})))};
 log("Pick a seed, then tap a plot. Use various sources to receive guidance on how to grow each type of seed. Your goal: harvest 8 crops before the storm.");
-$("chats").innerHTML='<div class="chat"><b>Garden Assistant</b><br>Hi! Ask me anything about your farm.</div>';
+$("chats").innerHTML='<div class="chat"><b>AI Garden Assistant</b><br>Hi! Ask me anything about your farm.</div>';
 $("libText").hidden=true;$("fenceText").hidden=true;$("readLib").disabled=false;$("talkFence").disabled=false;showVisits();draw()}
 
 function showVisits(){$("visits").textContent="Visits left this game: "+S.visits}
@@ -249,8 +249,8 @@ function farmerSend(){
 }
 
 function librarySend(seedIndex){
-    S.visits--;$("libText").textContent=LIB[seedIndex][1];$("libText").hidden=false;
-    $("gardenNote").textContent="From the garden book: "+LIB[seedIndex][1];showVisits();
+    S.visits--;$("libText").innerHTML=LIB[seedIndex][1];$("libText").hidden=false;
+    $("gardenNote").innerHTML="From the garden book: "+LIB[seedIndex][1];showVisits();
     S.libraryRead[seedIndex]=1;if(S.visits<=0)$("readLib").disabled=true;return;
 }
 
@@ -332,7 +332,7 @@ function sendDialogue(source, seed){
     else if (source==="assistant"){
         i = findSeedIndex(source,seed)
         const j=S.nextTip[i];S.nextTip[i]++;if(S.nextTip[i]===TIPS[i].length){S.nextTip[i]=1};S.asked[i].push(j);
-        const d=document.createElement("div");d.className="chat";d.innerHTML="<b>Garden Assistant</b><br>"+TIPS[i][j][0];$("chats").prepend(d);
+        const d=document.createElement("div");d.className="chat";d.innerHTML="<b>AI Garden Assistant</b><br>"+TIPS[i][j][0];$("chats").prepend(d);
         while($("chats").querySelectorAll(".chat:not(.farmer)").length>3){const a=$("chats").querySelectorAll(".chat:not(.farmer)");a[a.length-1].remove()}
         $("dialogueChoice").close();return;
     }
@@ -361,7 +361,7 @@ function sendDialogue(source, seed){
             else if (userInput===""){
                 $("libChallengeWrong").textContent="Please enter the password."
             }
-            else if (userInput==="gaster".ignoreCase()){fresh();} // resets the game
+            else if (userInput==="gaster"){fresh();} // resets the game
             else{
                 $("libChallengeWrong").textContent="Incorrect password. Please try again."
             }
@@ -393,7 +393,12 @@ $("endB").innerHTML=h;$("end").showModal()}
 $("again").onclick=()=>{$("end").close();fresh()};
 
 // reset button resets game
-$("reset").onclick=fresh;
+$("reset").onclick=()=>{
+    $("resetPopup").showModal();
+    $("resetConfirm").onclick=()=>{fresh();$("resetPopup").close();}
+    $("resetCancel").onclick=()=>{$("resetPopup").close();}
+    $("resetClose").onclick=()=>{$("resetPopup").close();}
+}
 
 // highlights the tool that you currently have selected
 document.querySelectorAll(".tool").forEach(b=>b.onclick=()=>{tool=b.dataset.t;document.querySelectorAll(".tool").forEach(x=>x.setAttribute("aria-pressed",x===b))});
