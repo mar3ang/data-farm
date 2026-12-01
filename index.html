@@ -137,7 +137,14 @@
     <div id="notepadPopupB"></div>
     <textarea id="notepadInput" rows="8" cols="50" placeholder="Enter notes here"></textarea>
     <div id="notepadGuidanceReceived"></div>
+</dialog>
 
+<!-- CONFIRM RESET -->
+ <dialog id="resetPopup">
+    <header><span class="close-button topright" id="resetClose">&times;</span></header>
+    <h2 id="resetPopupT">Restart game</h2>
+    <div id="resetPopupB">Are you sure you want to start over?</div>
+    <div class="bar"><button class="btn go" id="resetConfirm">Start over</button><button class="btn" id="resetCancel">Cancel</button></div>
 </dialog>
 
 <dialog id="end"><h2 id="endT"></h2><div id="endB"></div><p><button class="btn go" id="again">Play again</button></p></dialog>
