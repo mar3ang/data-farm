@@ -425,3 +425,61 @@ li{margin:4px 0}.bad{color:#c0392b}.good{color:#2e8b3d}
 #notepad:focus-visible::after {
     opacity: 1;
 }
+#next {
+    position: relative;
+}
+#next::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 50%;
+    top: calc(100% - 110px);
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 240px;
+    padding: 8px 10px;
+    background: var(--note);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 10px;
+    font-size: 16px;
+    line-height: 1.3;
+    box-shadow: 2px 3px 0 rgba(255, 252, 252, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s;
+    z-index: 10;
+}
+#next:hover::after,
+#next:focus-visible::after {
+    opacity: 1;
+}
+
+#ask {
+    position: relative;
+}
+#ask::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 250px;
+    padding: 8px 10px;
+    background: #eecaca;
+    color: #000000;
+    border: 3px solid var(--ink);
+    border-radius: 10px;
+    font-size: 16px;
+    line-height: 1.3;
+    text-align: left;
+    box-shadow: 2px 3px 0 rgba(0,0,0,.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s;
+    z-index: 10;
+}
+#ask:hover::after,
+#ask:focus-visible::after {
+    opacity: 1;
+}
