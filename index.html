@@ -24,7 +24,7 @@
 <div class="phoneCol">
 <div class="panel">
 
-<button class="btn go" id="notepad">Notepad</button>
+<button class="btn go" id="notepad" data-tip="Open your notepad to jot down your thoughts...">Notepad</button>
 <div class="note" id="gardenNote">From the garden book: plant carrot seeds in rock-free soil. Water daily while they sprout.</div>
 <div class="phone"><div class="clock" id="clock">8:00</div>
 <div id="chats" aria-live="polite"><div class="chat"><b>Garden Assistant</b><br>Hi! Ask me anything about your farm.</div></div>
@@ -135,7 +135,7 @@
     <header><span class="close-button topright" id="notepadClose">&times;</span></header>
     <h2 id="notepadPopupT"></h2>
     <div id="notepadPopupB"></div>
-    <input type="text" size="50" placeholder="Enter notes here" id="notepadInput">
+    <textarea id="notepadInput" rows="8" cols="50" placeholder="Enter notes here"></textarea>
     <div id="notepadGuidanceReceived"></div>
 
 </dialog>
@@ -164,3 +164,4 @@
 
 <script src="script.js"></script>
 </body></html>
+

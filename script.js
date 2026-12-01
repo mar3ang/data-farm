@@ -408,3 +408,4 @@ fresh();
 
 $("rules").showModal();
 $("startGame").onclick=()=>{$("rules").close();dayStart=Date.now();tick()};
+
