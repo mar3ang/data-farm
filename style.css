@@ -386,7 +386,7 @@ li{margin:4px 0}.bad{color:#c0392b}.good{color:#2e8b3d}
 
 #library .place {
     background:
-        url("images/library_bg.png") center / cover no-repeat;
+        url("images/library_bg.jpg") center / cover no-repeat;
     min-height: 480px;
 }
 
