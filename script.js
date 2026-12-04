@@ -92,17 +92,51 @@ function draw(){
         }
     });
 
-    S.plots.forEach((row,r)=>{
-        const d=document.createElement("div");d.className="row";
-        row.forEach((p,c)=>{
-            const b=document.createElement("button");b.className="plot s-"+SOILS[r][1]+(p.dead?" dead":"");
-            let face="";if(p.dead)face="🥀";else if(p.seed){face=p.g>=4?EMO[p.seed]:p.g>=2?"🌿":"🌱"}
-            b.textContent=face;b.setAttribute("aria-label",SOILS[r][0]+" soil, "+(p.seed||"empty"));
-            b.innerHTML+=(p.wet?`<span class="tag" style="color:${SOILS[r][1]==="sandy"?"dodgerBlue":"cyan"}">${p.wet}</span>`:"")+(p.fert?`<span class="tag" style="left:4px;right:auto;color:${SOILS[r][1]==="sandy"?"green":"lightGreen"}">${p.fert}</span>`:"");
-            b.onclick=()=>act(r,c);d.appendChild(b)
-        });
-        const l=document.createElement("div");l.className="soil";l.textContent=SOILS[r][0];d.appendChild(l);$("field").appendChild(d)
-    });
+  S.plots.forEach((row, r) => {
+  const d = document.createElement("div");
+  d.className = "row";
+
+  row.forEach((p, c) => {
+    const b = document.createElement("button");
+    b.className = "plot s-" + SOILS[r][1] + (p.dead ? " dead" : "");
+
+    let face = "";
+    if (p.dead) {
+      face = "🥀";
+    } else if (p.seed) {
+      if (p.g >= 4) {
+        // Fully grown: show the main crop emoji
+        face = EMO[p.seed];
+      } else {
+        // Growing: show stage emoji + a small corner icon of the target crop
+        const stage = p.g >= 2 ? "🌿" : "🌱";
+        face = `${stage}<span class="crop-hint">${EMO[p.seed]}</span>`;
+      }
+    }
+
+    b.setAttribute("aria-label", SOILS[r][0] + " soil, " + (p.seed || "empty"));
+
+    // Include `face` inside innerHTML so it doesn't get overwritten
+    b.innerHTML =
+      face +
+      (p.wet
+        ? `<span class="tag" style="color:${SOILS[r][1] === "sandy" ? "dodgerBlue" : "cyan"}">${p.wet}</span>`
+        : "") +
+      (p.fert
+        ? `<span class="tag" style="left:4px;right:auto;color:${SOILS[r][1] === "sandy" ? "green" : "lightGreen"}">${p.fert}</span>`
+        : "");
+
+    b.onclick = () => act(r, c);
+    d.appendChild(b);
+  });
+
+  const l = document.createElement("div");
+  l.className = "soil";
+  l.textContent = SOILS[r][0];
+  d.appendChild(l);
+  $("field").appendChild(d);
+});
+
 }
 
 // runs when clicking on a plot

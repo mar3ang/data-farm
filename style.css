@@ -210,6 +210,14 @@ main{
     color:var(--ink);
     background:var(--soil)
 }
+.crop-hint {
+  position: absolute; 
+  top: 2px;       
+  left: 3px;         
+  font-size: 20px;  
+  line-height: 1;
+  pointer-events: none; /* Prevents the icon from blocking clicks */
+}
 .s-sandy{
     background:#e7c97a
 }
@@ -338,17 +346,29 @@ li{margin:4px 0}.bad{color:#c0392b}.good{color:#2e8b3d}
 .banner[hidden]{display:none}
 
 .close-button {
-  border: none;
-  display: inline-block;
-  padding: 8px 16px;
-  vertical-align: middle;
-  overflow: hidden;
-  text-decoration: none;
-  color: #fff;
-  background-color: #f00;
-  text-align: center;
-  cursor: pointer;
-  white-space: nowrap
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--red);
+    color: #2b2118;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s, transform .1s;
+}
+.close-button:hover {
+    background: var(--yellow);
+    transform: scale(1.08);
+}
+.topright {
+    position: absolute;
+    right: 10px;
+    top: 10px;
 }
 
 .topright {
