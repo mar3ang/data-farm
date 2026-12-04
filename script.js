@@ -301,8 +301,10 @@ function openNotepad(seed){
     $("notepadInput").value=S.notes[index]?S.notes[index]:"";
     $("notepadPopup").showModal()
     $("notepadGuidanceReceived").innerHTML=guidance;
-    $("notepadClose").onclick=()=>{S.notes[index]=$("notepadInput").value;
+    function closeNotepad(){S.notes[index]=$("notepadInput").value;
         $("notepadPopup").close();$("dialogueChoice").close();return;}
+    $("notepadClose").onclick=()=>{closeNotepad();return;}
+    $("notepadClose2").onclick=()=>{closeNotepad();return;}
     
 }
 
@@ -361,7 +363,6 @@ function sendDialogue(source, seed){
             else if (userInput===""){
                 $("libChallengeWrong").textContent="Please enter the password."
             }
-            else if (userInput==="gaster"){fresh();} // resets the game
             else{
                 $("libChallengeWrong").textContent="Incorrect password. Please try again."
             }
