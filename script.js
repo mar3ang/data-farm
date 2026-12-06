@@ -92,17 +92,51 @@ function draw(){
         }
     });
 
-    S.plots.forEach((row,r)=>{
-        const d=document.createElement("div");d.className="row";
-        row.forEach((p,c)=>{
-            const b=document.createElement("button");b.className="plot s-"+SOILS[r][1]+(p.dead?" dead":"");
-            let face="";if(p.dead)face="🥀";else if(p.seed){face=p.g>=4?EMO[p.seed]:p.g>=2?"🌿":"🌱"}
-            b.textContent=face;b.setAttribute("aria-label",SOILS[r][0]+" soil, "+(p.seed||"empty"));
-            b.innerHTML+=(p.wet?`<span class="tag" style="color:${SOILS[r][1]==="sandy"?"dodgerBlue":"cyan"}">${p.wet}</span>`:"")+(p.fert?`<span class="tag" style="left:4px;right:auto;color:${SOILS[r][1]==="sandy"?"green":"lightGreen"}">${p.fert}</span>`:"");
-            b.onclick=()=>act(r,c);d.appendChild(b)
-        });
-        const l=document.createElement("div");l.className="soil";l.textContent=SOILS[r][0];d.appendChild(l);$("field").appendChild(d)
-    });
+  S.plots.forEach((row, r) => {
+  const d = document.createElement("div");
+  d.className = "row";
+
+  row.forEach((p, c) => {
+    const b = document.createElement("button");
+    b.className = "plot s-" + SOILS[r][1] + (p.dead ? " dead" : "");
+
+    let face = "";
+    if (p.dead) {
+      face = "🥀";
+    } else if (p.seed) {
+      if (p.g >= 4) {
+        // Fully grown: show the main crop emoji
+        face = EMO[p.seed];
+      } else {
+        // Growing: show stage emoji + a small corner icon of the target crop
+        const stage = p.g >= 2 ? "🌿" : "🌱";
+        face = `${stage}<span class="crop-hint">${EMO[p.seed]}</span>`;
+      }
+    }
+
+    b.setAttribute("aria-label", SOILS[r][0] + " soil, " + (p.seed || "empty"));
+
+    // Include `face` inside innerHTML so it doesn't get overwritten
+    b.innerHTML =
+      face +
+      (p.wet
+        ? `<span class="tag" style="color:${SOILS[r][1] === "sandy" ? "dodgerBlue" : "cyan"}">${p.wet}</span>`
+        : "") +
+      (p.fert
+        ? `<span class="tag" style="left:4px;right:auto;color:${SOILS[r][1] === "sandy" ? "green" : "lightGreen"}">${p.fert}</span>`
+        : "");
+
+    b.onclick = () => act(r, c);
+    d.appendChild(b);
+  });
+
+  const l = document.createElement("div");
+  l.className = "soil";
+  l.textContent = SOILS[r][0];
+  d.appendChild(l);
+  $("field").appendChild(d);
+});
+
 }
 
 // runs when clicking on a plot
@@ -168,23 +202,64 @@ function findSeedIndex(source, seed){
 // runs when clicking "Sleep until tomorrow"
 // progresses to the next day and updates field accordingly
 /* NOTE: currently uses placeholders to decide if plants should live */
-$("next").onclick=()=>{dayStart=Date.now();tick();let msgs=[];
-S.plots.forEach((row,r)=>row.forEach(p=>{if(!p.seed||p.dead||p.g>=4)return;const soil=SOILS[r][1];
-    waterDiff = toolCorrectAmount(p,soil,"water");
-        if(waterDiff==="too much"){p.dead="drown";msgs.push(`A ${p.seed} drowned from too much water.`)} // too much water
-        else if(waterDiff==="not enough"){p.dead="dry";msgs.push(`A ${p.seed} dried up and died.`)} // not enough water
-        else{} // ideal water
-    fertDiff = toolCorrectAmount(p,soil,"fert");
-        if(fertDiff==="too much"){p.dead="burn";msgs.push(`Too much fertilizer burned a ${p.seed}.`)} // too much fertilizer
-        else if(fertDiff==="not enough"){p.dead="wilt";msgs.push(`A ${p.seed} was malnourished and ran out of nutrients.`)} // not enough fertilizer
-        else{} // ideal fertilizer
-    soilDiff = toolCorrectAmount(p,soil,"soil");
-        if(soilDiff==="too much"){p.dead="soil";msgs.push(`The ${SOILS[r][1]} soil wasn't sufficient for a ${p.seed}.`)} // not ideal soil
-        else{} // ideal soil
-if(waterDiff==="ideal"&&fertDiff==="ideal"&&soilDiff==="ideal"){p.g++;} // all ideal
-p.wet=0;p.fert=0;if(p.g>4)p.g=4}));
-S.day++;log(msgs.length?msgs.join(" "):"A quiet night. Check your plants.");
-if(S.day>STORM)return finish();if(S.fenced)farmerSend();draw()};
+$("next").onclick = () => {
+  dayStart = Date.now();
+  tick();
+  let msgs = [];
+  const seenCrops = new Set(); // Tracks crops that already have a message this turn
+
+  S.plots.forEach((row, r) => row.forEach(p => {
+    if (!p.seed || p.dead || p.g >= 4) return;
+    const soil = SOILS[r][1];
+
+    // Helper: only adds the message if this crop hasn't logged one yet
+    const addMsg = (text) => {
+      if (!seenCrops.has(p.seed)) {
+        msgs.push(text);
+        seenCrops.add(p.seed);
+      }
+    };
+
+    const waterDiff = toolCorrectAmount(p, soil, "water");
+    if (waterDiff === "too much") {
+      p.dead = "drown";
+      addMsg(`A ${p.seed} drowned from too much water.`);
+    } else if (waterDiff === "not enough") {
+      p.dead = "dry";
+      addMsg(`The ${p.seed} dried up and died.`);
+    }
+
+    const fertDiff = toolCorrectAmount(p, soil, "fert");
+    if (fertDiff === "too much") {
+      p.dead = "burn";
+      addMsg(`Too much fertilizer burned the ${p.seed}.`);
+    } else if (fertDiff === "not enough") {
+      p.dead = "wilt";
+      addMsg(`The ${p.seed} was malnourished and ran out of nutrients.`);
+    }
+
+    const soilDiff = toolCorrectAmount(p, soil, "soil");
+    if (soilDiff === "too much") {
+      p.dead = "soil";
+      addMsg(`The ${SOILS[r][1]} soil wasn't sufficient for the ${p.seed}.`);
+    }
+
+    if (waterDiff === "ideal" && fertDiff === "ideal" && soilDiff === "ideal") {
+      p.g++;
+    }
+
+    p.wet = 0;
+    p.fert = 0;
+    if (p.g > 4) p.g = 4;
+  }));
+
+  S.day++;
+  log(msgs.length ? msgs.join(" ") : "A quiet night. Check your plants.");
+  if (S.day > STORM) return finish();
+  if (S.fenced) farmerSend();
+  draw();
+};
+
 
 // returns "ideal" if p.wet or p.fert is within 1 of its respective ideal value, 
 //  or if the seed's soil is equal to its ideal value, depending on t
