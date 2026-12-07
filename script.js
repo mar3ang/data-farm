@@ -41,7 +41,7 @@ const FARMER=[
 ["apple","I recall growing apples for a while. You know, I used to own an orchard, just outside of town. Used to walk through the trees to set my mind easy after a long day. Really made me a lot of money for a while too. I tested the soil and it <u>must’ve been the</u> fertile or loamy soil that was helping. <u>Not that I didn’t need</u> fertilizer, because I did. Stained my shoes once with the damned stuff…"]
 ]
 const NOTE0="From the garden book: You haven't visited the library yet, check it out for valuable information!";
-const EMO={corn:"🌽",potato:"🥔",wheat:"🌾",tomato:"🍅",rice:"🍚",apple:"🍎"},STORM=8,GOAL=8;
+const EMO={corn:"🌽",potato:"🥔",wheat:"🌾",tomato:"🍅",rice:"🍚",apple:"🍏"},STORM=8,GOAL=8;
 let S,tool="corn";
 let dayStart=Date.now();
 const IDEALSOIL=[["corn","any"],["potato","fertile"],["wheat","loamy"],["tomato","loose"],
