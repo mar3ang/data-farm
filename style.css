@@ -35,15 +35,6 @@ padding-bottom:env(safe-area-inset-bottom,0px)
     
 }
 
-@media (prefers-color-scheme:dark)
-        {:root:not([data-theme="light"])
-            {--bg:#10263a;
-            --paper:#1d2a22;
-            --ink:#f6efe0;
-            --card:#26352b;
-            --note:#6b5d1c;
-            --ai:#1d4a6e}}
-
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body
